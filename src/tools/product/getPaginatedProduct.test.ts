@@ -1,12 +1,12 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { Request, Response } from "express";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { apiCall } from "../../helper/apiCall.js";
+import { httpRequest } from "../../helper/httpRequest.js";
 import { getRequestContext, type RequestContext } from "../context.js";
 import { GetPaginatedProductTool } from "./getPaginatedProduct.js";
 
-vi.mock("../../helper/apiCall.js", () => ({
-	apiCall: vi.fn(),
+vi.mock("../../helper/httpRequest.js", () => ({
+	httpRequest: vi.fn(),
 	HttpMethod: { GET: "GET" },
 }));
 
@@ -63,7 +63,7 @@ describe("GetPaginatedProductTool", () => {
 	});
 
 	it("registers a handler that authorizes and fetches paginated products", async () => {
-		vi.mocked(apiCall).mockResolvedValue({
+		vi.mocked(httpRequest).mockResolvedValue({
 			status: 200,
 			data: [{ id: "product-1", name: "Widget" }],
 		});
@@ -80,7 +80,7 @@ describe("GetPaginatedProductTool", () => {
 			"fetching_paginated_products",
 			["Manager", "Inventory Staff", "Sales Staff"],
 		);
-		expect(apiCall).toHaveBeenCalledWith({
+		expect(httpRequest).toHaveBeenCalledWith({
 			method: "GET",
 			authToken: "Bearer test-token",
 			endpoint: "/products",
@@ -110,7 +110,7 @@ describe("GetPaginatedProductTool", () => {
 			order_by: "desc",
 		});
 
-		expect(apiCall).not.toHaveBeenCalled();
+		expect(httpRequest).not.toHaveBeenCalled();
 		expect(result).toEqual({
 			isError: true,
 			content: [{ type: "text", text: "Forbidden" }],
@@ -118,7 +118,7 @@ describe("GetPaginatedProductTool", () => {
 	});
 
 	it("returns an API error as a tool error", async () => {
-		vi.mocked(apiCall).mockRejectedValue(new Error("Service unavailable"));
+		vi.mocked(httpRequest).mockRejectedValue(new Error("Service unavailable"));
 
 		const result: unknown = await handler({
 			page: 1,

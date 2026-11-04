@@ -20,7 +20,7 @@ export type ApiCallPayload = {
 	params?: Record<string, string | number>;
 };
 
-export async function apiCall<T = unknown>(
+export async function httpRequest<T = unknown>(
 	payload: ApiCallPayload,
 ): Promise<ApiResponse<T>> {
 	const { method, authToken, body, query, params } = payload;

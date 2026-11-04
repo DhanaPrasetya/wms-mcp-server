@@ -8,7 +8,11 @@ import { getRequestContext } from "../context.js";
 import type { RequestContext } from "../context.js";
 import { toolError, toolText } from "../toolsResponse.js";
 import ToolSecurityService from "../../services/toolSecurityService.js";
-import { apiCall, HttpMethod, ApiResponse } from "../../helper/apiCall.js";
+import {
+	httpRequest,
+	HttpMethod,
+	ApiResponse,
+} from "../../helper/httpRequest.js";
 import { managerInventorySalesOnly } from "../../enums/tool.js";
 import { OrderBy, Pagination } from "../../enums/tool.js";
 
@@ -64,7 +68,7 @@ export class GetPaginatedProductTool {
 				managerInventorySalesOnly,
 			);
 
-			const data: ApiResponse<object> = await apiCall({
+			const data: ApiResponse<object> = await httpRequest({
 				method: HttpMethod.GET,
 				authToken: context.req.headers.authorization,
 				endpoint: "/products",

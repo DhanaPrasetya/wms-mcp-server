@@ -80,7 +80,7 @@ export class GetPaginatedProductTool {
 				},
 			});
 
-			return toolText(data.data);
+			return toolText(data);
 		} catch (err) {
 			return toolError(err instanceof Error ? err.message : String(err));
 		}

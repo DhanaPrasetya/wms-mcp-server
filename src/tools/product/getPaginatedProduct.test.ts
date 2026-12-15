@@ -38,6 +38,8 @@ describe("GetPaginatedProductTool", () => {
 			iat: 0,
 			exp: 9999999999,
 			iss: "test-issuer",
+			scope: "test-scope",
+			ai_agent: true,
 		},
 	};
 	let security: SecurityServiceMock;

@@ -13,6 +13,7 @@ describe("JwtService", () => {
 		name: "Test User",
 		role: "Manager",
 		jti: "token-id",
+		ai_agent: true,
 		iat: 0,
 		exp: 9999999999,
 		iss: "test-issuer",

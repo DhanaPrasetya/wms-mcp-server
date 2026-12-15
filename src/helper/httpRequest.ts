@@ -63,57 +63,6 @@ export async function httpRequest<T = unknown>(
 
 	const response: Response = await fetch(url.toString(), fetchOptions);
 
-	switch (response.status) {
-		case 400:
-			throw new Error("Bad request !");
-		case 401:
-			throw new Error("Unauthorized !");
-		case 403:
-			throw new Error(
-				"Forbidden! Either your are not connected on allowed network or accessing outside work hours",
-			);
-		case 404:
-			throw new Error("Not found !");
-		case 409:
-			throw new Error("Conflict !");
-		case 422:
-			throw new Error("Unprocessable entity !");
-		case 429:
-			throw new Error("Too many requests !");
-		case 500:
-			console.error(
-				`-----------------------\n${response}\n-----------------------`,
-			);
-			throw new Error("Internal server error !");
-		case 502:
-			console.error(
-				`-----------------------\n${response}\n-----------------------`,
-			);
-
-			throw new Error("Bad gateway !");
-		case 503:
-			console.error(
-				`-----------------------\n${response}\n-----------------------`,
-			);
-
-			throw new Error("Service unavailable !");
-		case 504:
-			console.error(
-				`-----------------------\n${response}\n-----------------------`,
-			);
-
-			throw new Error("Gateway timeout !");
-		default:
-			console.error(
-				`-----------------------\n${response}\n-----------------------`,
-			);
-
-			if (!response.ok) {
-				throw new Error(`Unhandled error !`);
-			}
-			break;
-	}
-
 	// 7. Parse response body if available
 	let data: T | undefined;
 	const contentType: string | null = response.headers.get("content-type");

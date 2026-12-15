@@ -7,11 +7,14 @@ export interface userData {
 	id: string;
 	name: string;
 	role: string;
+	ai_agent: boolean; // true
 	jti: string;
 	iat: number;
 	exp: number;
 	iss: string;
-	// aud: string,
+	scope: string;
+	client_id: string;
+	aud: string;
 }
 
 @Service()
@@ -61,6 +64,11 @@ export default class JwtService {
 					}
 
 					const userData: userData = decoded as userData;
+
+					if (userData.ai_agent !== true) {
+						reject(new Error("Access token is not for an AI agent"));
+						return;
+					}
 
 					resolve(userData);
 				},

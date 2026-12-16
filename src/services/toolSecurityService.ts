@@ -36,7 +36,7 @@ export default class ToolSecurityService {
 		}
 
 		const rateLimitCheck: { isPass: boolean; remainingTtlInSecond: number } =
-			await this.rateLimitService.isPassUserIdRateLimit(request.user.id);
+			await this.rateLimitService.isPassUserIdRateLimit(request.user.aud);
 
 		if (!rateLimitCheck.isPass) {
 			throw new Error(

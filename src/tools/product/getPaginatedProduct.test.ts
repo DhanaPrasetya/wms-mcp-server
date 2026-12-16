@@ -31,7 +31,7 @@ describe("GetPaginatedProductTool", () => {
 		res: {} as Response,
 		clientIp: "127.0.0.1",
 		user: {
-			id: "user-1",
+			sub: "user-1",
 			name: "Test User",
 			role: "Manager",
 			jti: "token-id",
@@ -40,6 +40,8 @@ describe("GetPaginatedProductTool", () => {
 			iss: "test-issuer",
 			scope: "test-scope",
 			ai_agent: true,
+			client_id: "test-client",
+			aud: "user-1",
 		},
 	};
 	let security: SecurityServiceMock;

@@ -8,13 +8,17 @@ describe("ToolSecurityService", () => {
 		res: {} as RequestContext["res"],
 		clientIp: "127.0.0.1",
 		user: {
-			id: "user-1",
+			sub: "user-1",
 			name: "Test User",
 			role: "Manager",
 			jti: "token-id",
 			iat: 0,
 			exp: 9999999999,
 			iss: "test-issuer",
+			ai_agent: true,
+			scope: "test-scope",
+			client_id: "test-client",
+			aud: "user-1",
 		},
 	};
 	let accessService: { isValidContextAccess: ReturnType<typeof vi.fn> };

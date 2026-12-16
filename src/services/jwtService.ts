@@ -4,7 +4,6 @@ import jwksClient from "jwks-rsa";
 import { Service } from "typedi";
 
 export interface userData {
-	id: string;
 	name: string;
 	role: string;
 	ai_agent: boolean; // true
@@ -15,6 +14,7 @@ export interface userData {
 	scope: string;
 	client_id: string;
 	aud: string;
+	sub: string;
 }
 
 @Service()

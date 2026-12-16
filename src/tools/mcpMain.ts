@@ -5,6 +5,7 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
 import type { Request, Response } from "express";
 import { Container } from "typedi";
+import { UserRolesEnums } from "../enums/roles.js";
 import { GetPaginatedProductTool } from "./product/getPaginatedProduct.js";
 import { requestContext, RequestContext } from "./context.js";
 
@@ -21,16 +22,28 @@ const SWEEP_INTERVAL_MS: number = 5 * 60 * 1000; // sweep every 5 minutes
 const SERVER_NAME: string = "wms-mcp-server";
 const SERVER_VERSION: string = "1.0.0";
 
-function registerTools(server: McpServer): void {
-	Container.get(GetPaginatedProductTool).register(server);
+class ToolsForEachRole {
+	public InventoryStaff(server: McpServer): void {
+		Container.get(GetPaginatedProductTool).register(server);
+	}
 }
 
-function createMcpServer(): McpServer {
+const toolsForEachRole: ToolsForEachRole = new ToolsForEachRole(); // Singleton instance to register tools for each role
+
+function registerTools(server: McpServer, userRole: string): void {
+	if (userRole === UserRolesEnums.INVENTORY_STAFF) {
+		// Only register respective tools for each role
+		toolsForEachRole.InventoryStaff(server);
+	}
+}
+
+function createMcpServer(userRole: string): McpServer {
 	const server: McpServer = new McpServer({
+		// create a new McpServer instance for each session
 		name: SERVER_NAME,
 		version: SERVER_VERSION,
 	});
-	registerTools(server);
+	registerTools(server, userRole);
 	return server;
 }
 
@@ -77,8 +90,8 @@ export default class MCPTools {
 		startSessionSweeper();
 	}
 
-	private async createSession(): Promise<SessionEntry> {
-		const server: McpServer = createMcpServer();
+	private async createSession(userRole: string): Promise<SessionEntry> {
+		const server: McpServer = createMcpServer(userRole);
 
 		const transport: StreamableHTTPServerTransport =
 			new StreamableHTTPServerTransport({
@@ -135,7 +148,7 @@ export default class MCPTools {
 				}
 				entry = existing;
 			} else if (isInitializeRequest(req.body)) {
-				entry = await this.createSession();
+				entry = await this.createSession(res.locals.user.role);
 			} else {
 				return jsonRpcError(
 					res,
